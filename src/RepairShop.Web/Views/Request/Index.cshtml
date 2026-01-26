@@ -1,0 +1,44 @@
+@model RequestListPageViewModel
+@{
+    ViewData["Title"] = "All Requests";
+}
+
+<h1>All Requests</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Request</a>
+</p>
+
+@if (!Model.Requests.Any())
+{
+    <p>No requests found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Device</th>
+                <th>Client</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Requests)
+            {
+                <tr>
+                    <td>@item.DeviceTypeName - @item.DeviceModel</td>
+                    <td>@item.ClientName (@item.ClientEmail)</td>
+                    <td><span class="badge bg-info">@item.Status</span></td>
+                    <td>@item.CreatedAt.ToString("g")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Details</a>
+                        <a href="@item.NextStepUrl" class="btn btn-sm btn-primary">@item.NextStepLabel</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,48 @@
+@model InvestigationViewModel
+@{
+    ViewData["Title"] = "Device Investigation";
+}
+
+<h1>Device Investigation</h1>
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>Device Information</h5>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Device Type</dt>
+            <dd class="col-sm-9">@Model.DeviceTypeName</dd>
+
+            <dt class="col-sm-3">Model</dt>
+            <dd class="col-sm-9">@Model.DeviceModel</dd>
+
+            <dt class="col-sm-3">Issue Description</dt>
+            <dd class="col-sm-9">@Model.IssueDescription</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Complete" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="RequestId" />
+    <input type="hidden" asp-for="DeviceTypeName" />
+    <input type="hidden" asp-for="DeviceModel" />
+    <input type="hidden" asp-for="IssueDescription" />
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5>Diagnostic Results</h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label asp-for="DiagnosticResults" class="form-label">Enter your diagnostic findings:</label>
+                <textarea asp-for="DiagnosticResults" class="form-control" rows="6" placeholder="Describe the issues found during investigation..."></textarea>
+                <span asp-validation-for="DiagnosticResults" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Complete Investigation</button>
+    <a asp-controller="Request" asp-action="Details" asp-route-id="@Model.RequestId" class="btn btn-secondary">Back to Details</a>
+</form>

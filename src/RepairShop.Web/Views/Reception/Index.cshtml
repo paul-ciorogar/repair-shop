@@ -1,0 +1,55 @@
+@model RepairShop.Request.Entities.RepairRequest
+@{
+    ViewData["Title"] = "Device Reception";
+}
+
+<h1>Device Reception</h1>
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>Device Information</h5>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Device Type</dt>
+            <dd class="col-sm-9">@Model.DeviceTypeName</dd>
+
+            <dt class="col-sm-3">Model</dt>
+            <dd class="col-sm-9">@Model.DeviceModel</dd>
+
+            <dt class="col-sm-3">Serial Number</dt>
+            <dd class="col-sm-9">@(Model.DeviceSerialNumber ?? "N/A")</dd>
+
+            <dt class="col-sm-3">Issue Description</dt>
+            <dd class="col-sm-9">@Model.IssueDescription</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>Client Information</h5>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.ClientName</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.ClientEmail</dd>
+
+            <dt class="col-sm-3">Phone</dt>
+            <dd class="col-sm-9">@(Model.ClientPhone ?? "N/A")</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="alert alert-info">
+    Please verify the device has been physically received and matches the description above.
+</div>
+
+<form asp-action="Complete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-success">Mark Device as Received</button>
+    <a asp-controller="Request" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Back to Details</a>
+</form>

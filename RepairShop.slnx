@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RepairShop.Billing/RepairShop.Billing.csproj" />
+    <Project Path="src/RepairShop.Investigation/RepairShop.Investigation.csproj" />
+    <Project Path="src/RepairShop.Reception/RepairShop.Reception.csproj" />
+    <Project Path="src/RepairShop.Repair/RepairShop.Repair.csproj" />
+    <Project Path="src/RepairShop.Request/RepairShop.Request.csproj" />
+    <Project Path="src/RepairShop.Return/RepairShop.Return.csproj" />
+    <Project Path="src/RepairShop.Shared/RepairShop.Shared.csproj" />
+    <Project Path="src/RepairShop.Web/RepairShop.Web.csproj" />
+  </Folder>
+</Solution>

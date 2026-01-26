@@ -1,0 +1,77 @@
+@model RepairViewModel
+@{
+    ViewData["Title"] = "Repair";
+}
+
+<h1>Repair</h1>
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>Device Information</h5>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Device Type</dt>
+            <dd class="col-sm-9">@Model.DeviceTypeName</dd>
+
+            <dt class="col-sm-3">Model</dt>
+            <dd class="col-sm-9">@Model.DeviceModel</dd>
+
+            <dt class="col-sm-3">Issue Description</dt>
+            <dd class="col-sm-9">@Model.IssueDescription</dd>
+        </dl>
+    </div>
+</div>
+
+@if (Model.HasRepairRecord)
+{
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5>Repair Status</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Status</dt>
+                <dd class="col-sm-9"><span class="badge bg-info">@Model.Status</span></dd>
+
+                @if (Model.StartedAt.HasValue)
+                {
+                    <dt class="col-sm-3">Started At</dt>
+                    <dd class="col-sm-9">@Model.StartedAt.Value.ToString("g")</dd>
+                }
+            </dl>
+
+            @if (Model.CanStart)
+            {
+                <form asp-action="Start" method="post">
+                    <input type="hidden" name="repairId" value="@Model.RepairId" />
+                    <input type="hidden" name="requestId" value="@Model.RequestId" />
+                    <button type="submit" class="btn btn-primary">Start Repair</button>
+                </form>
+            }
+
+            @if (Model.CanComplete)
+            {
+                <form asp-action="Complete" method="post">
+                    <input type="hidden" name="repairId" value="@Model.RepairId" />
+                    <input type="hidden" name="requestId" value="@Model.RequestId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Repair Notes (optional)</label>
+                        <textarea name="repairNotes" class="form-control" rows="4" placeholder="Enter any notes about the repair..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Complete Repair</button>
+                </form>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        No repair record found. This may indicate an issue with the workflow.
+    </div>
+}
+
+<a asp-controller="Request" asp-action="Details" asp-route-id="@Model.RequestId" class="btn btn-secondary">Back to Details</a>

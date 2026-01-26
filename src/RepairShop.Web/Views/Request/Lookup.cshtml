@@ -1,0 +1,54 @@
+@model LookupViewModel
+@{
+    ViewData["Title"] = "Lookup Request";
+}
+
+<h1>Lookup Request by Email</h1>
+
+<form asp-action="Lookup" method="post" class="mb-4">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="input-group">
+                <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+    </div>
+</form>
+
+@if (Model.Results != null)
+{
+    if (!Model.Results.Any())
+    {
+        <div class="alert alert-info">No requests found for this email address.</div>
+    }
+    else
+    {
+        <h4>Found @Model.Results.Count request(s)</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Results)
+                {
+                    <tr>
+                        <td>@item.DeviceTypeName - @item.DeviceModel</td>
+                        <td><span class="badge bg-info">@item.Status</span></td>
+                        <td>@item.CreatedAt.ToString("g")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Details</a>
+                            <a href="@item.NextStepUrl" class="btn btn-sm btn-primary">@item.NextStepLabel</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
